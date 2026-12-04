@@ -673,8 +673,8 @@ function PageHome(view) {
   <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
     <div class="k-hero__txt">
       <p class="k-pill">Game, pulsa, token, e-wallet</p>
-      <h1 id="h1">Totalnya jelas <span class="k-hl">sebelum</span> kamu bayar.</h1>
-      <p class="k-sub">Pilih nominal, isi tujuan, lalu lihat rincian pesananmu seperti membaca struk. Baru bayar lewat QRIS.</p>
+      <h1 id="h1">Diamond habis? Kuota tipis? <span class="k-hl">Sikat di sini.</span></h1>
+      <p class="k-sub">Dari diamond buat mabar sampai token listrik rumah. Tanpa daftar akun, tanpa biaya admin tambahan, bayar tinggal scan QRIS.</p>
       <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
     </div>
     <div class="k-hero__vis">${heroCards()}</div>
@@ -685,7 +685,12 @@ function PageHome(view) {
   <section class="wrap k-sec" aria-labelledby="h-why"><div class="k-askhead"><h2 id="h-why">Catatan di balik struk</h2><p>Ketentuan singkat memesan di Magnorina.</p></div>
     <div class="laci">${why}</div></section>
 
-  <section class="wrap k-sec" aria-labelledby="h-srv">${secHead('Mau isi apa hari ini?', 'Dikelompokkan menjadi isi ulang, tagihan, dan game.', 'h-srv')}<div class="kat">${[['Isi ulang', 'Dibayar di muka', PPOB.filter(x => !x.postpaid)], ['Tagihan', 'Pembayaran bulanan', PPOB.filter(x => x.postpaid)], ['Game', GAMES.length + ' judul', null]].map(g => `<div class="kat__col"><header><h3>${g[0]}</h3><small>${g[1]}</small></header><ul>${(g[2] || GAMES.slice(0, 5)).map(x => `<li><a href="${Catalog.href(x)}"><span class="kat__i">${x.kind === 'game' ? `<img src="${x.cover}" alt="" width="40" height="40" loading="lazy">` : ppobIcon(x.icon)}</span><span class="kat__t"><b>${esc(x.short || x.name)}</b><small>${x.postpaid ? 'Segera tersedia' : 'Mulai ' + rp(minPrice(x))}</small></span>${ui('chevR', 16)}</a></li>`).join('')}</ul>${g[2] ? '' : `<a class="kat__all" href="/topup">Lihat semua game</a>`}</div>`).join('')}</div></section>
+  <section class="wrap k-sec" aria-labelledby="h-srv">${secHead('Satu tempat, semua kebutuhan', 'Tinggal pilih, isi tujuannya, lalu scan.', 'h-srv')}
+    <div class="bento">${PPOB.filter(x => !x.postpaid).map((x, i) => `<a class="bento__c bento__c--${i + 1}" href="${Catalog.href(x)}"><span class="bento__i">${ppobIcon(x.icon)}</span><span class="bento__t"><b>${esc(x.short || x.name)}</b><small>${esc(x.desc)}</small></span><em>Mulai ${rp(minPrice(x))}</em></a>`).join('')}</div>
+    <div class="poster__head"><h3>Isi dulu, baru gas mabar</h3><a href="/topup">Semua game ${ui('arrow', 16)}</a></div>
+    <div class="poster">${GAMES.map(g => `<a class="poster__c" href="${Catalog.href(g)}"><img src="${g.cover}" alt="" width="200" height="200" loading="lazy"><b>${esc(g.name)}</b><small>Mulai ${rp(minPrice(g))}</small></a>`).join('')}</div>
+    <div class="tgh"><h3>Tagihan bulanan <span>Segera tersedia</span></h3><ul>${PPOB.filter(x => x.postpaid).map(x => `<li><a href="${Catalog.href(x)}">${ppobIcon(x.icon)}${esc(x.short || x.name)}</a></li>`).join('')}</ul></div>
+  </section>
 
   <section class="wrap k-sec" aria-labelledby="h-how">${secHead('Dari pilih sampai bayar', 'Tiga hal yang kamu lakukan untuk satu pesanan.', 'h-how')}<ol class="k-steps">${steps}</ol></section>
 
@@ -699,7 +704,7 @@ function PageHome(view) {
 /* Elemen muncul saat masuk layar. Kelas dipasang lewat JS, jadi tanpa JS semuanya tetap terlihat. */
 function revealOnScroll(view) {
   if (REDUCED() || !('IntersectionObserver' in window)) return () => {};
-  const els = $$('.k-sh, .pbrd li, .kat__col, .k-askhead, .misi, .k-step, .faq details, .k-cta2', view);
+  const els = $$('.k-sh, .pbrd li, .bento__c, .poster__c, .tgh, .k-askhead, .misi, .k-step, .faq details, .k-cta2', view);
   const io = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
     const el = e.target; io.unobserve(el);
     el.style.animationDelay = Math.min(i, 6) * 70 + 'ms'; el.classList.add('rv-in');

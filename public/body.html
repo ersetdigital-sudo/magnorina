@@ -1234,6 +1234,34 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 @media (min-width:1024px){.kbar{margin-top:56px}.kbar__sum{display:block}.kbar__sum h2{font-size:20px;margin:0 0 8px}
 .kbar__sum .sum{margin:0}.kbar__sum .sum>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #C9B9BA;font-size:14px}
 .kbar__sum dt{color:var(--muted)}.kbar__sum dd{margin:0;text-align:right;font-weight:700;min-width:0;overflow-wrap:anywhere}}
+
+/* beranda: bento isi ulang, poster game, baris tagihan */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bento__c{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;border-radius:26px;background:#fff;color:#241012;box-shadow:0 10px 30px rgba(36,16,18,.08);transition:transform .2s,box-shadow .2s}
+.bento__c:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(36,16,18,.16)}
+.bento__i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#E8F3FA;color:#5A1F24}.bento__i svg{width:28px;height:28px}
+.bento__t{flex:1}.bento__t b{display:block;font:800 20px var(--display);line-height:1.2}.bento__t small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;opacity:.8}
+.bento__c em{align-self:flex-start;font:700 13px var(--display);font-style:normal;background:#241012;color:#fff;border-radius:99px;padding:5px 12px}
+.bento__c--1{grid-column:1/-1;background:#5A1F24;color:#fff}.bento__c--1 em{background:#9CC9E3;color:#241012}
+.bento__c--2{background:#9CC9E3}.bento__c--2 .bento__i{background:#fff}
+.bento__c--5{grid-column:1/-1;background:#241012;color:#fff}.bento__c--5 em{background:#fff;color:#241012}
+@media (min-width:900px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto)}
+.bento__c--1{grid-column:1/3;grid-row:1/3;padding:32px}.bento__c--1 .bento__t b{font-size:40px}.bento__c--1 .bento__t small{font-size:17px}.bento__c--1 .bento__i{width:76px;height:76px}.bento__c--1 .bento__i svg{width:40px;height:40px}
+.bento__c--2{grid-column:3/5}.bento__c--5{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center}}
+@media (min-width:900px){.bento{grid-auto-rows:auto}.bento__c--1,.bento__c--2,.bento__c--3,.bento__c--4{min-height:190px}}
+.poster__head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:38px 0 14px}.poster__head h3{margin:0;font-size:clamp(19px,2.6vw,26px);line-height:1.25}
+.poster__head a{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#5A1F24;min-height:44px}
+.poster{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+@media (min-width:900px){.poster{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}}
+.poster__c{scroll-snap-align:start;min-width:0;color:#241012;text-align:left}
+.poster__c img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:22px;box-shadow:0 10px 24px rgba(36,16,18,.18);transition:transform .2s}
+.poster__c:hover img{transform:translateY(-6px) rotate(-2deg)}
+.poster__c b{display:block;margin-top:10px;font:700 14px var(--display);line-height:1.3}.poster__c small{color:#7A6264;font-size:12.5px}
+.tgh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px;padding:18px 22px;border:2px dashed #C9B9BA;border-radius:24px}
+.tgh h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tgh h3 span{font:700 11.5px var(--display);background:#E8F3FA;border-radius:99px;padding:4px 10px}
+.tgh ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tgh a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:99px;background:#fff;color:#4A2A2E;font-weight:600;font-size:14px}.tgh svg{width:20px;height:20px}
+@media (max-width:899px){.bento__c--4{grid-column:1/-1}}
 </style>
 
 
