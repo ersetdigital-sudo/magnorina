@@ -636,26 +636,6 @@ function glyphTile(svc) {
   return `<span class="gl"><svg viewBox="-24 -24 48 48" aria-hidden="true">${GLYPHS[GLYPH_OF[svc.id] || 'coin']}</svg></span>`;
 }
 
-/* Hero: struk belanja keluar dari mesin kasir. */
-function heroCards() {
-  const K = '#241012', M = '#5A1F24', B = '#9CC9E3';
-  const t = (x, y, s, text, extra) => `<text x="${x}" y="${y}" font-family="Poppins,sans-serif" font-weight="700" font-size="${s}" fill="${K}" ${extra || ''}>${text}</text>`;
-  const line = (y, a, b) => t(176, y, 19, a) + t(384, y, 19, b, 'text-anchor="end"') + `<path d="M176 ${y + 16}H384" stroke="${K}" stroke-width="2" stroke-dasharray="2 7" opacity=".45"/>`;
-  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi struk berisi diamond game, token PLN, pulsa, dan saldo e-wallet">
-    <ellipse cx="280" cy="572" rx="200" ry="13" fill="${K}" opacity=".12"/>
-    <circle cx="280" cy="270" r="222" fill="${B}" opacity=".45"/>
-    <path d="M148 56H412V474H148Z" fill="#fff" stroke="${K}" stroke-width="6"/>
-    <path d="M148 56L170 36L192 56L214 36L236 56L258 36L280 56L302 36L324 56L346 36L368 56L390 36L412 56" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    ${t(280, 108, 25, 'STRUK TOP UP', 'text-anchor="middle"')}<path d="M176 130H384" stroke="${K}" stroke-width="4"/>
-    ${line(176, 'Diamond', 'game')}${line(232, 'Token', 'PLN')}${line(288, 'Pulsa', 'data')}${line(344, 'Saldo', 'e-wallet')}
-    <rect x="176" y="390" width="208" height="52" rx="12" fill="${M}"/><text x="280" y="424" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="21" fill="#fff">Bayar via QRIS</text>
-    <rect x="84" y="456" width="392" height="104" rx="26" fill="${M}" stroke="${K}" stroke-width="7"/>
-    <rect x="130" y="456" width="300" height="22" rx="11" fill="${K}"/>
-    <circle cx="136" cy="522" r="13" fill="${B}" stroke="${K}" stroke-width="5"/><rect x="330" y="508" width="108" height="28" rx="14" fill="${B}" stroke="${K}" stroke-width="5"/>
-    <g class="kbob"><circle cx="440" cy="132" r="52" fill="${B}" stroke="${K}" stroke-width="6"/><path d="M418 134L434 150L464 118" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
-  </svg>`;
-}
-
 function secHead(title, sub, id) { return `<header class="k-sh"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`; }
 
 function PageHome(view) {
@@ -670,14 +650,17 @@ function PageHome(view) {
 
   view.innerHTML = `
 
-  <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
-    <div class="k-hero__txt">
-      <p class="k-pill">Game, pulsa, token, e-wallet</p>
-      <h1 id="h1">Diamond habis? Kuota tipis? <span class="k-hl">Sikat di sini.</span></h1>
-      <p class="k-sub">Dari diamond buat mabar sampai token listrik rumah. Tanpa daftar akun, tanpa biaya admin tambahan, bayar tinggal scan QRIS.</p>
-      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
+  <section class="mgh" aria-labelledby="h1"><div class="mgh__box">
+    <div class="mgh__txt">
+      <p class="mgh__eye">Hub Kebutuhan Digital</p>
+      <h1 id="h1">Top Up, Tagihan,<br>&amp; Keperluan Digital<br><span>Dalam Satu Tempat.</span></h1>
+      <p class="mgh__sub">Dari game, pulsa, token listrik, hingga e-wallet. Proses cepat, aman, dan praktis.</p>
+      <ul class="mgh__feat"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span>Proses<br>Cepat</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.500-3.500 9-8 11-4.500-2-8-5.500-8-11V5z" fill="currentColor"/><path d="M8.500 12l2.500 2.500 4.500-5" fill="none" stroke="#fff" stroke-width="2.200"/></svg><span>Transaksi<br>Aman</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.500-9 4.500-9-4.500z" fill="currentColor"/><path d="M3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500" fill="none" stroke="currentColor" stroke-width="2.200"/></svg><span>Layanan<br>Lengkap</span></li></ul>
+      <div class="mgh__cta"><a class="mgh__btn mgh__btn--main" href="/topup">Mulai Transaksi Sekarang ${ui('arrow', 18)}</a><a class="mgh__btn" href="/isi-ulang">Lihat Semua Layanan</a></div>
     </div>
-    <div class="k-hero__vis">${heroCards()}</div>
+    <img class="mgh__full" src="/hero/full.webp" alt="Top up, tagihan, dan keperluan digital dalam satu tempat. Dari game, pulsa, token listrik, hingga e-wallet. Proses cepat, transaksi aman, layanan lengkap." width="1852" height="679">
+    <a class="mgh__hot mgh__hot--1" href="/topup" aria-label="Mulai Transaksi Sekarang"></a><a class="mgh__hot mgh__hot--2" href="/isi-ulang" aria-label="Lihat Semua Layanan"></a>
+    <img class="mgh__art" src="/hero/art.webp" alt="Laptop dan ponsel Magnorina Global, stik game, dan topi" width="1037" height="679">
   </div></section>
 
   <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Lagi pengen isi yang mana?', 'Diamond buat push rank, kuota buat nonton, token biar rumah tetap terang. Tinggal pilih, bayar pakai QRIS.', 'h-best')}<div class="pbrd">${[['game', 'Buat yang mau mabar'], ['ppob', 'Buat kebutuhan harian']].map(g => `<div><h3>${g[1]}</h3><ul>${Catalog.featured.filter(f => f[0] === g[0]).map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); return svc && p ? `<li><a href="${Catalog.href(svc, p.id)}">${svc.kind === 'game' ? `<img class="pimg" src="${svc.cover}" alt="" width="56" height="56" loading="lazy">` : ''}<span>${esc(p.name)}<small>${esc(svc.short || svc.name)}</small></span><i aria-hidden="true"></i><b>${rp(p.price)}</b></a></li>` : ''; }).join('')}</ul></div>`).join('')}</div></section>
